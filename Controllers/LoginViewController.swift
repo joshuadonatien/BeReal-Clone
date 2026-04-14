@@ -140,7 +140,8 @@ class LoginViewController: UIViewController {
         if let feedVC = storyboard.instantiateViewController(withIdentifier: Constants.StoryboardID.feedViewController) as? FeedViewController {
             let navController = UINavigationController(rootViewController: feedVC)
             navController.modalPresentationStyle = .fullScreen
-            present(navController, animated: true)
+            view.window?.rootViewController = navController
+            view.window?.makeKeyAndVisible()
         }
     }
     
